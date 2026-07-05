@@ -1,6 +1,6 @@
 import unittest
 
-from string_utils import capitalize, reverse
+from string_utils import capitalize, is_palindrome, reverse
 
 
 class TestCapitalize(unittest.TestCase):
@@ -17,6 +17,20 @@ class TestReverse(unittest.TestCase):
 
     def test_empty_string(self):
         self.assertEqual(reverse(""), "")
+
+
+class TestIsPalindrome(unittest.TestCase):
+    def test_palindrome_returns_true(self):
+        self.assertTrue(is_palindrome("racecar"))
+
+    def test_non_palindrome_returns_false(self):
+        self.assertFalse(is_palindrome("hello"))
+
+    def test_is_case_insensitive(self):
+        self.assertTrue(is_palindrome("Racecar"))
+
+    def test_empty_string_is_a_palindrome(self):
+        self.assertTrue(is_palindrome(""))
 
 
 if __name__ == "__main__":
